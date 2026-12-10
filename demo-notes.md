@@ -1,3 +1,5 @@
+# Command Line & Git Demo Notes
+
 ### Command Line Fundamentals
 
 **_*Note:** these are Unix-based commands for use in the terminal on a Mac or Linux machine._

@@ -176,7 +176,9 @@ GitHub does not accept your account password on the command line. Instead, you s
 6. Under **Repository access**, choose **All repositories** or **Only select repositories**. If you pick only select repositories, you will need to come back and edit the token each time you make a new repo.
 7. Under **Permissions**, find **Contents** and set it to **Read and write**. This is the permission that lets you push code.
 8. Click **Generate token**.
-9. **Copy the token right away and keep it somewhere safe**, such as a password manager. **\*\*Note:** _make sure you do this. GitHub will never show it to you again._
+9. **Copy the token right away and keep it somewhere safe**, such as a password manager. 
+
+>**\*\*Note:** _make sure you do this. GitHub will never show it to you again.\*\*_
 
 Treat your token like a password. Do not paste it into files, chat messages, emails, or commits.
 
@@ -186,20 +188,132 @@ For more detail, see GitHub's [Managing your personal access tokens](https://doc
 
 #### If you prefer a classic token
 
-Follow the same first two steps above, then under **Personal access tokens** click **Tokens (classic)**, then **Generate new token**, then **Generate new token (classic)**. Add a note, set an expiration, check the **repo** box, and click **Generate token**. Copy it right away.
+Follow the same first two steps above, then under **Personal access tokens** click **Tokens (classic)**, then **Generate new token**, then **Generate new token (classic)**. Add a note, set an expiration, check the **repo** box, and click **Generate token**. Copy it right away. 
+
+>**\*\*Note:** _make sure you do this. GitHub will never show it to you again.\*\*_
 
 ## Git Navigation & Basics
 
 ### Local Git config
-1. Set up git user.name
-2. Set up git user.email
-3. Set branch defaults
-4. Understanding the difference between the --global flag for user name & email vs. setting config on a per repo basis
-5. Check git settings
 
-### Create your first Repo
-1. Starting on Github…
-2. On your Local machine…
+Before your first commit, tell Git who you are. Git attaches your name and email to every commit you make, so your teammates can see who changed what.
+
+#### Step 1: Set your name
+
+```
+git config --global user.name "[Your Name]"
+```
+
+For example, `git config --global user.name "Jane Doe"`. Keep the quotation marks.
+
+#### Step 2: Set your email
+
+Use the same email address you used for your GitHub account so GitHub can link your commits to your profile.
+
+```
+git config --global user.email "[you@example.com]"
+```
+
+#### Step 3: Set your default branch name to `main`
+
+GitHub names the first branch of a new repository `main`. Run this once so Git on your computer does the same:
+
+```
+git config --global init.defaultBranch main
+```
+
+#### Step 4: Check your settings
+
+```
+git config --list
+```
+
+Look for `user.name`, `user.email`, and `init.defaultBranch` in the list. If the list is long and you see a `:` at the bottom, press `q` to get back to the prompt.
+
+Global settings compared with per-repository settings
+
+The `--global` flag saves a setting for every repository on your computer. Most of the time this is what you want.
+
+Sometimes you might want a different name or email for one project, such as a personal project on a work laptop. To do that, move into that project's folder and run the same command without `--global`:
+
+```
+git config user.email "[personal@example.com]"
+```
+
+A per-repository setting only applies to that one project and overrides the global setting there. To see which email Git will use in the folder you are in, run `git config user.email`.
+
+### Create your first repo
+
+In this section you will create a repository on GitHub, copy it to your computer, add a file, save your changes with commits, and push them back to GitHub.
+
+#### Step 1: Starting on GitHub
+
+1. On GitHub, click the **+** button in the upper-right corner, then **New repository**.
+2. Enter a **Repository name**, such as `my-first-repo`. Use lowercase letters and dashes instead of spaces.
+3. Add a short **Description** if you like.
+4. Choose **Private** for practice projects. You can make a repository public later.
+5. Leave **Add a README file** unchecked. You will create one yourself in Step 3.
+6. Click **Create repository**.
+7. On the next page, make sure **HTTPS** is selected and click the copy button next to the web address. It looks like `https://github.com/[your_username]/my-first-repo.git`.
+
+#### Step 2: On your local machine
+
+First, make a folder to hold all your projects and move into it. You only need to create this folder once.
+
+>Name this folder as you see fit, e.g. local-dev, code, projects, etc.
+
+```
+mkdir ~/projects
+```
+
+```
+cd ~/projects
+```
+
+Next, clone (copy) your new repository from GitHub into this folder. Paste the address you copied in Step 1 in place of the placeholder:
+
+```
+git clone [https://github.com/your_username/my-first-repo.git]
+```
+
+Git may warn `You appear to have cloned an empty repository.` That is fine because currently the repository has no files.
+
+Move into the new project folder:
+
+```
+cd my-first-repo
+```
+
+You are now inside a Git repository. Run `git status` at any time to see what Git sees. Right now it should say `No commits yet` and `nothing to commit`.
+
+> **Starting from a folder you already have?** If you have an existing project folder that is not on GitHub yet, you can turn it into a repository instead of cloning. Move into that folder with `cd`, run `git init`, and then connect it to your empty GitHub repository with `git remote add origin [https://github.com/your_username/my-first-repo.git]`. After that, the remaining steps are the same.
+___
+Note to Matt** test this again (may need to run --set-upstream origin)
+___
+
+#### Step 3: Create a README.md
+
+A README file tells people what your project is. GitHub shows it on the repository's main page. Create one with a heading:
+
+```
+echo "# My First Repo" > README.md
+```
+
+Add a line of description:
+
+```
+echo "This is my practice repository for learning Git." >> README.md
+```
+
+Check the contents of the file:
+
+```
+cat README.md
+```
+
+You can also open and edit the file in any text editor, such as Visual Studio Code or TextEdit. On a Mac, run `open README.md`. In WSL, run `explorer.exe .` to open the folder in File Explorer.
+
+
 3. Create a README.md
 4. Make your first commits
 5. Push your code

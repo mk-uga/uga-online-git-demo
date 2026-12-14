@@ -158,14 +158,44 @@ You should see something like `git version 2.x.x`. If you see `command not found
 
 If you already have a personal GitHub account, you can use it. Add your work email under **Settings**, then **Emails**.
 
-### Step 2: Create a (Classic) Token in developer settings to set up access to push & pull code to your repos
+### Step 2: Set up access so you can push and pull code
+
+GitHub does not accept your account password on the command line. Instead, you sign in with one of these:
+
+- A **fine-grained personal access token**. GitHub recommends this kind of token whenever possible because you can limit it to specific repositories and permissions. This guide uses this option.
+- A **classic personal access token**. This works too, but it gives broader access. GitHub suggests it only when a fine-grained token cannot do what you need.
+- An **SSH key**. This is a good choice once you are comfortable with the command line. See [Connecting to GitHub with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) if you would like to set it up.
+
+#### Create a fine-grained personal access token
+
+1. On GitHub, click your profile picture in the upper-right corner, then click **Settings**.
+2. In the left sidebar, scroll down and click **Developer settings**.
+3. Under **Personal access tokens**, click **Fine-grained tokens**.
+4. Click **Generate new token**.
+5. Give the token a name you will recognize (for example, `work laptop`) and choose an expiration date. GitHub strongly recommends an expiration date. You can create a new token when this one runs out.
+6. Under **Repository access**, choose **All repositories** or **Only select repositories**. If you pick only select repositories, you will need to come back and edit the token each time you make a new repo.
+7. Under **Permissions**, find **Contents** and set it to **Read and write**. This is the permission that lets you push code.
+8. Click **Generate token**.
+9. **Copy the token right away and keep it somewhere safe**, such as a password manager. **\*\*Note:** _make sure you do this. GitHub will never show it to you again._
+
+Treat your token like a password. Do not paste it into files, chat messages, emails, or commits.
+
+You will use the token the first time you push. When Git asks for a password, paste the token instead. On a Mac, Git saves it in your Keychain. On Windows (WSL), Git Credential Manager saves it (and may open a browser window so you can sign in to GitHub instead). Either way, you should only have to enter it once.
+
+For more detail, see GitHub's [Managing your personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+
+#### If you prefer a classic token
+
+Follow the same first two steps above, then under **Personal access tokens** click **Tokens (classic)**, then **Generate new token**, then **Generate new token (classic)**. Add a note, set an expiration, check the **repo** box, and click **Generate token**. Copy it right away.
 
 ## Git Navigation & Basics
 
 ### Local Git config
 1. Set up git user.name
 2. Set up git user.email
-3. Understanding the difference between the --global flag for user name & email vs. setting config on a per repo basis
+3. Set branch defaults
+4. Understanding the difference between the --global flag for user name & email vs. setting config on a per repo basis
+5. Check git settings
 
 ### Create your first Repo
 1. Starting on Github…
@@ -173,4 +203,5 @@ If you already have a personal GitHub account, you can use it. Add your work ema
 3. Create a README.md
 4. Make your first commits
 5. Push your code
-3. Set up your project branches
+6. Pull changes
+7. Set up your project branches

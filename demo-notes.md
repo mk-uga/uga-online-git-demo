@@ -162,6 +162,12 @@ git clone [url]
 git status
 ```
 
+#### Display any unstaged changes in your working directory when compared with the staging area (index)
+
+```
+git diff
+```
+
 #### Add a file to your Index (staging area) by filename
 ```
 git add [filename.filetype]

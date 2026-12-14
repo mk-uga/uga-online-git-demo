@@ -1,4 +1,4 @@
-# Command Line & Git Demo Notes
+# Glossary, Fundamentals & Syntax
 
 ## Command Line Fundamentals
 

@@ -29,7 +29,7 @@ You will see these words throughout the guide.
 
 ### Opening the terminal
 
-**On a Mac:** press `Command` + `Space` to open Spotlight, type `Terminal`, and press `Return`.
+**On a Mac:** press `Command` + `Space` to open Spotlight, type `Terminal`, and press `Return`. You can also navigate to the **Applications** --> **Utilities** folder, and select **Terminal** from there.
 
 **On Windows (WSL):** open the Start menu, type `Ubuntu`, and select the Ubuntu app. If you do not have Ubuntu yet, follow [Install Git for Windows (WSL)](#install-git-for-windows-wsl) first. All the commands in this guide are typed into this Ubuntu window, not into PowerShell or Command Prompt, unless a step says otherwise.
 
@@ -50,28 +50,115 @@ To run a command, type it (or copy and paste it) into the terminal and press `Re
 
 ## Setting up Git on your Local System
 
-#### Install Git for Windows
+Follow the section for your computer, then go on to [Check that Git is installed](#check-that-git-is-installed).
 
-#### Install Git for Mac OS
+_The [Git website](https://git-scm.com/install/) also has installation guides for Windows, Mac, and Linux._
 
-On a mac there are a number opf ways to install Git, but the easiest is probably though Apples Developer's Tools
-1. Open a terminal window
-2. Run the following command
+#### Platform Selection:
+- [Install Git for Windows](#install-git-for-windows-wsl)
+- [Install Git for Mac OS](#install-git-for-mac-os)
+- [Install Git for Linux](#install-git-for-linux)
+
+### Install Git for Windows (WSL)
+
+Our Windows users work in the Windows Subsystem for Linux (WSL), which runs a Linux system (Ubuntu) inside Windows. You will install three things: WSL, Git inside WSL, and Git for Windows. Git for Windows includes a tool called Git Credential Manager that saves your GitHub sign-in so you do not have to enter it every time.
+
+#### Step 1: Install WSL (skip if you already have Ubuntu)
+
+1. Open the Start menu and type `PowerShell`.
+2. Right-click **Windows PowerShell** and choose **Run as administrator**. Select **Yes** if Windows asks for permission.
+3. Run this command:
+   ```
+   wsl --install
+   ```
+4. Restart your computer when the install finishes.
+5. After the restart, Ubuntu opens on its own (or open it from the Start menu). It asks you to create a **Linux username and password**. These are separate from your Windows or UGA sign-in. Write them down; you will need the password when you install software.
+
+Microsoft's guide, [How to install Linux on Windows with WSL](https://learn.microsoft.com/windows/wsl/install), has more detail if anything goes wrong.
+
+#### Step 2: Install Git inside WSL
+
+Ubuntu often comes with Git already installed, but it is best to update to the latest version. In the Ubuntu window, run these two commands one at a time. Enter your Linux password if asked.
+
 ```
-xcode-select --install
+sudo apt update
 ```
-3. When prompted, click `Install`
 
-Alternatively, you can install Xcode from App Store on you mac as well.
-1. Open the App Store and search for Xcode
+```
+sudo apt install git
+```
 
-#### Install Git for Linux
+If you are asked `Do you want to continue? [Y/n]`, type `y` and press `Enter`.
 
-_[The Git Website](https://git-scm.com/install/mac) also has installation guides for Windows, Mac & Linux._
+#### Step 3: Install Git for Windows (for saving your GitHub sign-in)
+
+1. Go to the [Git for Windows download page](https://git-scm.com/install/windows) and download the installer for your computer (most people want the "x64 Setup" version; choose "ARM64 Setup" only if your computer has an ARM processor).
+2. Open the downloaded file and click **Next** through the installer. The default choices are fine.
+3. Back in the Ubuntu window, connect WSL's Git to the Windows credential manager by running this command exactly as shown:
+   ```
+   git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe"
+   ```
+
+Microsoft's [Get started using Git on WSL](https://learn.microsoft.com/windows/wsl/tutorials/wsl-git) page covers this setup in more depth.
+
+> **Where to keep your projects on Windows:** keep your project folders inside your Linux home folder (for example `~/projects`), not under `/mnt/c/`. Git runs much faster there and you avoid line-ending problems between Windows and Linux. You can still open that folder in Windows File Explorer by running `explorer.exe .` from inside it.
+
+### Install Git for Mac OS
+
+On a Mac there are a few ways to install Git. The easiest is through Apple's Command Line Developer Tools.
+
+1. Open a Terminal window (see [Opening the terminal](#opening-the-terminal)).
+2. Run the following command:
+   ```
+   xcode-select --install
+   ```
+3. When a window pops up, click **Install** and agree to the license. The download can take several minutes.
+
+If you see a message that says `command line tools are already installed`, Git is probably already on your Mac. Skip ahead to [Check that Git is installed](#check-that-git-is-installed).
+
+#### Other options for Mac
+
+- **Install the full Xcode app.** Open the App Store, search for **Xcode**, and click **Get**. This is a very large download and is only worth it if you also need Xcode for other work.
+- **Use Homebrew.** If you already use [Homebrew](https://brew.sh/), you can run `brew install git`. Homebrew tends to have a newer version of Git than Apple's tools.
+
+### Install Git for Linux
+
+If you use WSL on Windows, you already did this in [Step 2: Install Git inside WSL](#step-2-install-git-inside-wsl).
+
+On Ubuntu or Debian Linux, run:
+
+```
+sudo apt update
+```
+
+```
+sudo apt install git
+```
+
+For other Linux distributions, see the [Git download page for Linux](https://git-scm.com/install/linux).
+
+### Check that Git is installed
+
+On any system, run:
+
+```
+git --version
+```
+
+You should see something like `git version 2.x.x`. If you see `command not found`, the install did not finish. Go back over the steps for your computer, then close the terminal, open a new one, and try again.
 
 ## Creating your Github Account and Initial Setup
-1. Set up your github account
-2. Create a (Classic) Token in developer settings to set up access to push & pull code to your repos
+
+### Step 1: Set up your GitHub account
+
+1. Go to [GitHub's sign-up page](https://github.com/signup).
+2. Enter your email address, create a password, and choose a username. Your username is public and shows up on everything you share, so pick something professional.
+3. Follow the prompts to verify your email address.
+4. We strongly recommend turning on two-factor authentication. GitHub walks you through it under **Settings**, then **Password and authentication**. See [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication) for help.
+
+If you already have a personal GitHub account, you can use it. Add your work email under **Settings**, then **Emails**.
+
+### Step 2: Create a (Classic) Token in developer settings to set up access to push & pull code to your repos
 
 ## Git Navigation & Basics
 

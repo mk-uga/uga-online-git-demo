@@ -140,7 +140,7 @@ git config --global user.name "username"
 
 #### Set git email
 ```
-git config --global user.name "email"
+git config --global user.email "email"
 ```
 
 _***Note:** You will need to set up either a password or SSH keys to serve as an access token in order to push code or access private repositories_
@@ -233,4 +233,4 @@ git push
 ```
 --- 
 ### Additional Resources
-[Git Cheet Sheat](https://git-scm.com/cheat-sheet)
+[Git Cheat Sheet](https://git-scm.com/cheat-sheet)

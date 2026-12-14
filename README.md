@@ -29,8 +29,24 @@ You will see these words throughout the guide.
 
 ### Opening the terminal
 
+**On a Mac:** press `Command` + `Space` to open Spotlight, type `Terminal`, and press `Return`.
+
+**On Windows (WSL):** open the Start menu, type `Ubuntu`, and select the Ubuntu app. If you do not have Ubuntu yet, follow [Install Git for Windows (WSL)](#install-git-for-windows-wsl) first. All the commands in this guide are typed into this Ubuntu window, not into PowerShell or Command Prompt, unless a step says otherwise.
+
 ### How to read the commands in this guide
 
+Commands appear in gray boxes like this one:
+
+```
+pwd
+```
+To run a command, type it (or copy and paste it) into the terminal and press `Return` (Mac) or `Enter` (Windows). Some tips:
+
+- Anything in square brackets, like `[your_name]`, is a placeholder. Replace the whole thing, brackets included, with your own information.
+- Commands are case-sensitive. `git` and `Git` are not the same.
+- Some commands print nothing when they succeed. No message usually means no problem.
+- When the terminal asks for a password, nothing appears on screen as you type. That is normal. Type it and press `Return` or `Enter`.
+- To paste in the Mac Terminal, press `Command` + `V`. To paste in the Ubuntu (WSL) window, right-click or press `Ctrl` + `Shift` + `V`.
 
 ## Setting up Git on your Local System
 

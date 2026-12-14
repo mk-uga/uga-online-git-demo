@@ -4,7 +4,7 @@ This repository is a beginner-friendly introduction to working in a Unix-based c
 
 You do not need any experience with the command line to follow this guide. Every command is shown in full, and you can copy and paste it.
 
-For a quick refresher on command line and Git commands, see the [Command Line and Git Demo Notes](https://github.com/mk-uga/uga-online-git-demo/blob/main/demo-notes.md).
+For a quick refresher on command line and Git commands, see the [Glossary](https://github.com/mk-uga/uga-online-git-demo/blob/main/GLOSSARY.md).
 
 ## Contents
 

@@ -6,7 +6,7 @@ You do not need any experience with the command line to follow this guide. Every
 
 For a quick refresher on command line and Git commands, see the [Command Line and Git Demo Notes](https://github.com/mk-uga/uga-online-git-demo/blob/main/demo-notes.md).
 
-# Contents
+## Contents
 
 - [Before you start](#before-you-start)
 - [Setting up Git on your local system](#setting-up-git-on-your-local-system)

@@ -50,22 +50,31 @@ To run a command, type it (or copy and paste it) into the terminal and press `Re
 
 ## Setting up Git on your Local System
 
-#### Install Git for Windows
+Follow the section for your computer, then go on to [Check that Git is installed](#check-that-git-is-installed).
 
-#### Install Git for Mac OS
+### Install Git for Windows
 
-On a mac there are a number opf ways to install Git, but the easiest is probably though Apples Developer's Tools
-1. Open a terminal window
-2. Run the following command
-```
-xcode-select --install
-```
-3. When prompted, click `Install`
+### Install Git for Mac OS
 
-Alternatively, you can install Xcode from App Store on you mac as well.
-1. Open the App Store and search for Xcode
+On a Mac there are a few ways to install Git. The easiest is through Apple's Command Line Developer Tools.
 
-#### Install Git for Linux
+1. Open a Terminal window (see [Opening the terminal](#opening-the-terminal)).
+2. Run the following command:
+   ```
+   xcode-select --install
+   ```
+3. When a window pops up, click **Install** and agree to the license. The download can take several minutes.
+
+If you see a message that says `command line tools are already installed`, Git is probably already on your Mac. Skip ahead to [Check that Git is installed](#check-that-git-is-installed).
+
+#### Other options for Mac
+
+- **Install the full Xcode app.** Open the App Store, search for **Xcode**, and click **Get**. This is a very large download and is only worth it if you also need Xcode for other work.
+- **Use Homebrew.** If you already use [Homebrew](https://brew.sh/), you can run `brew install git`. Homebrew tends to have a newer version of Git than Apple's tools.
+
+### Install Git for Linux
+
+### Check that Git is installed
 
 _[The Git Website](https://git-scm.com/install/mac) also has installation guides for Windows, Mac & Linux._
 

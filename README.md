@@ -1,8 +1,18 @@
 # Command Line Fundamentals & Git Basics Demo
 
-This repository provides a beginner-friendly introduction to working in a Unix-based command-line environment and using Git for version control. Through basic command-line navigation and essential Git commands, the demo walks through the process of managing a local development directory, initializing and tracking a project with Git, and connecting it to a remote repository hosted on GitHub. Together, these fundamentals provide a practical blueprint for getting started with version control, maintaining a history of project changes, and establishing a workflow for managing and collaborating on development projects.
+This repository is a beginner-friendly introduction to working in a Unix-based command line environment and using Git for version control. It walks you through installing Git, creating a GitHub account, setting up a project on your computer, tracking changes with Git, and sending those changes to (and getting changes from) a repository on GitHub. Together, these steps give you a practical starting point for keeping a history of your project and working on it with other people.
 
-Please refer to the Demo Notes for a refresher on both commands & syntax for the command line and Git. You can find those [here](https://github.com/mk-uga/uga-online-git-demo/blob/main/demo-notes.md).
+You do not need any experience with the command line to follow this guide. Every command is shown in full, and you can copy and paste it.
+
+For a quick refresher on command line and Git commands, see the [Command Line and Git Demo Notes](https://github.com/mk-uga/uga-online-git-demo/blob/main/demo-notes.md).
+
+# Contents
+
+- [Before you start](#before-you-start)
+- [Setting up Git on your local system](#setting-up-git-on-your-local-system)
+- [Creating your GitHub account and initial setup](#creating-your-github-account-and-initial-setup)
+- [Git navigation and basics](#git-navigation-and-basics)
+- [Getting help](#getting-help)
 
 ## Setting up Git on your Local System
 

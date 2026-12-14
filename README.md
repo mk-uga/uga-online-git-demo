@@ -52,7 +52,54 @@ To run a command, type it (or copy and paste it) into the terminal and press `Re
 
 Follow the section for your computer, then go on to [Check that Git is installed](#check-that-git-is-installed).
 
-### Install Git for Windows
+#### Platform Selection:
+- [Install Git for Windows](#install-git-for-windows-wsl)
+- [Install Git for Mac OS](#install-git-for-mac-os)
+- [Install Git for Linux](#install-git-for-linux)
+
+### Install Git for Windows (WSL)
+
+Our Windows users work in the Windows Subsystem for Linux (WSL), which runs a Linux system (Ubuntu) inside Windows. You will install three things: WSL, Git inside WSL, and Git for Windows. Git for Windows includes a tool called Git Credential Manager that saves your GitHub sign-in so you do not have to enter it every time.
+
+#### Step 1: Install WSL (skip if you already have Ubuntu)
+
+1. Open the Start menu and type `PowerShell`.
+2. Right-click **Windows PowerShell** and choose **Run as administrator**. Select **Yes** if Windows asks for permission.
+3. Run this command:
+   ```
+   wsl --install
+   ```
+4. Restart your computer when the install finishes.
+5. After the restart, Ubuntu opens on its own (or open it from the Start menu). It asks you to create a **Linux username and password**. These are separate from your Windows or UGA sign-in. Write them down; you will need the password when you install software.
+
+Microsoft's guide, [How to install Linux on Windows with WSL](https://learn.microsoft.com/windows/wsl/install), has more detail if anything goes wrong.
+
+#### Step 2: Install Git inside WSL
+
+Ubuntu often comes with Git already installed, but it is best to update to the latest version. In the Ubuntu window, run these two commands one at a time. Enter your Linux password if asked.
+
+```
+sudo apt update
+```
+
+```
+sudo apt install git
+```
+
+If you are asked `Do you want to continue? [Y/n]`, type `y` and press `Enter`.
+
+#### Step 3: Install Git for Windows (for saving your GitHub sign-in)
+
+1. Go to the [Git for Windows download page](https://git-scm.com/install/windows) and download the installer for your computer (most people want the "x64 Setup" version; choose "ARM64 Setup" only if your computer has an ARM processor).
+2. Open the downloaded file and click **Next** through the installer. The default choices are fine.
+3. Back in the Ubuntu window, connect WSL's Git to the Windows credential manager by running this command exactly as shown:
+   ```
+   git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe"
+   ```
+
+Microsoft's [Get started using Git on WSL](https://learn.microsoft.com/windows/wsl/tutorials/wsl-git) page covers this setup in more depth.
+
+> **Where to keep your projects on Windows:** keep your project folders inside your Linux home folder (for example `~/projects`), not under `/mnt/c/`. Git runs much faster there and you avoid line-ending problems between Windows and Linux. You can still open that folder in Windows File Explorer by running `explorer.exe .` from inside it.
 
 ### Install Git for Mac OS
 
@@ -74,9 +121,31 @@ If you see a message that says `command line tools are already installed`, Git i
 
 ### Install Git for Linux
 
+If you use WSL on Windows, you already did this in [Step 2: Install Git inside WSL](#step-2-install-git-inside-wsl).
+
+On Ubuntu or Debian Linux, run:
+
+```
+sudo apt update
+```
+
+```
+sudo apt install git
+```
+
+For other Linux distributions, see the [Git download page for Linux](https://git-scm.com/install/linux).
+
+_The [Git website's install page](https://git-scm.com/install/) also has installation guides for Windows, Mac, and Linux._
+
 ### Check that Git is installed
 
-_[The Git Website](https://git-scm.com/install/mac) also has installation guides for Windows, Mac & Linux._
+On any system, run:
+
+```
+git --version
+```
+
+You should see something like `git version 2.x.x`. If you see `command not found`, the install did not finish. Go back over the steps for your computer, then close the terminal, open a new one, and try again.
 
 ## Creating your Github Account and Initial Setup
 1. Set up your github account

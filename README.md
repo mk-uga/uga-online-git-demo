@@ -14,6 +14,24 @@ For a quick refresher on command line and Git commands, see the [Command Line an
 - [Git navigation and basics](#git-navigation-and-basics)
 - [Getting help](#getting-help)
 
+## Before you start
+
+### A few terms
+
+You will see these words throughout the guide.
+
+- The **terminal** (also called the command line or shell) is an app where you type commands instead of clicking buttons.
+- **Git** is a program on your computer that records the history of changes to your files.
+- **GitHub** is a website that stores copies of Git projects online so you can back them up and share them with others.
+- A **repository** (or "repo") is a project folder that Git is tracking.
+- A **commit** is a saved snapshot of your files at a point in time, with a short message describing what changed.
+- **Pushing** sends your commits from your computer up to GitHub. **Pulling** brings new commits from GitHub down to your computer.
+
+### Opening the terminal
+
+### How to read the commands in this guide
+
+
 ## Setting up Git on your Local System
 
 #### Install Git for Windows

@@ -29,7 +29,7 @@ You will see these words throughout the guide.
 
 ### Opening the terminal
 
-**On a Mac:** press `Command` + `Space` to open Spotlight, type `Terminal`, and press `Return`.
+**On a Mac:** press `Command` + `Space` to open Spotlight, type `Terminal`, and press `Return`. You can also navigate to the **Applications** --> **Utilities** folder, and select **Terminal** from there.
 
 **On Windows (WSL):** open the Start menu, type `Ubuntu`, and select the Ubuntu app. If you do not have Ubuntu yet, follow [Install Git for Windows (WSL)](#install-git-for-windows-wsl) first. All the commands in this guide are typed into this Ubuntu window, not into PowerShell or Command Prompt, unless a step says otherwise.
 
@@ -51,6 +51,8 @@ To run a command, type it (or copy and paste it) into the terminal and press `Re
 ## Setting up Git on your Local System
 
 Follow the section for your computer, then go on to [Check that Git is installed](#check-that-git-is-installed).
+
+_The [Git website](https://git-scm.com/install/) also has installation guides for Windows, Mac, and Linux._
 
 #### Platform Selection:
 - [Install Git for Windows](#install-git-for-windows-wsl)
@@ -135,8 +137,6 @@ sudo apt install git
 
 For other Linux distributions, see the [Git download page for Linux](https://git-scm.com/install/linux).
 
-_The [Git website's install page](https://git-scm.com/install/) also has installation guides for Windows, Mac, and Linux._
-
 ### Check that Git is installed
 
 On any system, run:
@@ -148,8 +148,17 @@ git --version
 You should see something like `git version 2.x.x`. If you see `command not found`, the install did not finish. Go back over the steps for your computer, then close the terminal, open a new one, and try again.
 
 ## Creating your Github Account and Initial Setup
-1. Set up your github account
-2. Create a (Classic) Token in developer settings to set up access to push & pull code to your repos
+
+### Step 1: Set up your GitHub account
+
+1. Go to [GitHub's sign-up page](https://github.com/signup).
+2. Enter your email address, create a password, and choose a username. Your username is public and shows up on everything you share, so pick something professional.
+3. Follow the prompts to verify your email address.
+4. We strongly recommend turning on two-factor authentication. GitHub walks you through it under **Settings**, then **Password and authentication**. See [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication) for help.
+
+If you already have a personal GitHub account, you can use it. Add your work email under **Settings**, then **Emails**.
+
+### Step 2: Create a (Classic) Token in developer settings to set up access to push & pull code to your repos
 
 ## Git Navigation & Basics
 

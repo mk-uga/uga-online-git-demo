@@ -186,7 +186,7 @@ For more detail, see GitHub's [Managing your personal access tokens](https://doc
 
 #### If you prefer a classic token
 
-Follow the same first two steps above, then under **Personal access tokens** click **Tokens (classic)**, then **Generate new token**, then **Generate new token (classic)**. Add a note, set an expiration, check the **repo** box, and click **Generate token**. Copy it right away.
+Follow the same first two steps above, then under **Personal access tokens** click **Tokens (classic)**, then **Generate new token**, then **Generate new token (classic)**. Add a note, set an expiration, check the **repo** box, and click **Generate token**. Copy it right away. **\*\*Note:** _make sure you do this. GitHub will never show it to you again._
 
 ## Git Navigation & Basics
 

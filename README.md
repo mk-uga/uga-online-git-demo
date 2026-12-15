@@ -12,6 +12,7 @@ For a quick refresher on command line and Git commands, see the [Glossary](GLOSS
 - [Setting up Git on your local system](#setting-up-git-on-your-local-system)
 - [Creating your GitHub account and initial setup](#creating-your-github-account-and-initial-setup)
 - [Git navigation and basics](#git-navigation-and-basics)
+    - [Create your first repo](#create-your-first-repo)
 - [Getting help](#getting-help)
 
 ## Before you start
@@ -192,7 +193,7 @@ Follow the same first two steps above, then under **Personal access tokens** cli
 
 >**\*\*Note:** _make sure you do this. GitHub will never show it to you again.\*\*_
 
-## Git Navigation & Basics
+## Git Navigation and Basics
 
 ### Local Git config
 
@@ -287,9 +288,6 @@ cd my-first-repo
 You are now inside a Git repository. Run `git status` at any time to see what Git sees. Right now it should say `No commits yet` and `nothing to commit`.
 
 > **Starting from a folder you already have?** If you have an existing project folder that is not on GitHub yet, you can turn it into a repository instead of cloning. Move into that folder with `cd`, run `git init`, and then connect it to your empty GitHub repository with `git remote add origin [https://github.com/your_username/my-first-repo.git]`. After that, the remaining steps are the same.
-___
-> Note to Matt** test this again (may need to run --set-upstream origin)
-___
 
 #### Step 3: Create a README.md
 
@@ -364,6 +362,8 @@ git push -u origin main
 ```
 
 The `-u origin main` part links your local `main` branch to the `main` branch on GitHub. You only need it the first time you push a branch. After that, `git push` on its own is enough.
+
+>**_\* Note:_** the first time you run `git push` you do need to include the `-u origin main` or you will see an error message stating that `the current branch has no upstream branch.` Running `git push -u origin main` will address this.
 
 The first time you push, Git asks you to sign in:
 

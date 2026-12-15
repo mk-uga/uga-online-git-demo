@@ -288,7 +288,7 @@ You are now inside a Git repository. Run `git status` at any time to see what Gi
 
 > **Starting from a folder you already have?** If you have an existing project folder that is not on GitHub yet, you can turn it into a repository instead of cloning. Move into that folder with `cd`, run `git init`, and then connect it to your empty GitHub repository with `git remote add origin [https://github.com/your_username/my-first-repo.git]`. After that, the remaining steps are the same.
 ___
-Note to Matt** test this again (may need to run --set-upstream origin)
+> Note to Matt** test this again (may need to run --set-upstream origin)
 ___
 
 #### Step 3: Create a README.md
@@ -313,9 +313,138 @@ cat README.md
 
 You can also open and edit the file in any text editor, such as Visual Studio Code or TextEdit. On a Mac, run `open README.md`. In WSL, run `explorer.exe .` to open the folder in File Explorer.
 
+#### Step 4: Make your first commits
 
-3. Create a README.md
-4. Make your first commits
-5. Push your code
-6. Pull changes
-7. Set up your project branches
+Saving changes in Git takes two steps. First you **stage** the changes you want to save with `git add`. This tracks them in the index (staging area). Then you **commit** them with a message.
+
+1. See what has changed. `README.md` should appear in red under `Untracked files`:
+   ```
+   git status
+   ```
+2. Stage the file:
+   ```
+   git add README.md
+   ```
+3. Run `git status` again. `README.md` is now green under `Changes to be committed`.
+4. Commit it with a short message that describes the change:
+   ```
+   git commit -m "Add README"
+   ```
+
+Now make a second commit so you can see the cycle again. Add another line to the file:
+
+```
+echo "I am learning how to commit changes." >> README.md
+```
+
+```
+git add README.md
+```
+
+```
+git commit -m "Add a line to the README"
+```
+
+To see your history (commit logs), run:
+
+```
+git log --oneline
+```
+
+You should see both commits, newest first. Press `q` if the history fills the screen.
+
+A good commit message finishes the sentence "This commit will...", for example "Add README" or "Fix typo in contact page". Commit often, whenever you finish a small piece of work.
+
+#### Step 5: Push your code
+
+Send your commits to GitHub:
+
+```
+git push -u origin main
+```
+
+The `-u origin main` part links your local `main` branch to the `main` branch on GitHub. You only need it the first time you push a branch. After that, `git push` on its own is enough.
+
+The first time you push, Git asks you to sign in:
+
+- When asked for a **Username**, enter your GitHub username.
+- When asked for a **Password**, paste your **personal access token** (not your GitHub password). Nothing appears on screen while you paste. Press `Return` or `Enter`.
+- On Windows, a browser window may open instead. Sign in to GitHub there.
+
+Refresh your repository page on GitHub. You should see your README and your two commits.
+
+> _**Note:** This is the personal access token you created in the_ [Create a fine-grained personal access token](#create-a-fine-grained-personal-access-token) _section._
+
+#### Step 6: Pull changes from GitHub
+
+When someone else (or you, on another computer or on the GitHub website) changes the repository, bring those changes down to your computer with:
+
+```
+git pull
+```
+
+To try it, edit `README.md` on the GitHub website: navigate the repository page, click the README file, click the pencil icon at the top right, add a line, and click **Commit changes**. Then run `git pull` in your terminal and `cat README.md` to see the new line.
+
+**Make it a habit to run `git pull` before you start working** each day. That way you always start from the latest version and avoid conflicts.
+
+#### Step 7: Set up your project branches
+
+A **branch** is a separate line of work. You can try out changes on a branch without affecting the main version of the project, then combine (merge) them when they are ready. Many teams keep `main` as the finished, working version and do all new work on other branches.
+
+1. See your branches. The one with a `*` listed next to it is the branch you are on:
+   ```
+   git branch
+   ```
+2. Create a new branch and switch to it:
+   ```
+   git switch -c [new_branch_name]
+   ```
+   For example, `git switch -c update-readme`. Use short names with dashes that describe the work.
+
+3. Make a change, then stage and commit it as before:
+   ```
+   echo "This line was added on a branch." >> README.md
+   ```
+   ```
+   git add README.md
+   ```
+   ```
+   git commit -m "Add a line from a branch"
+   ```
+4. Push the new branch to GitHub. Because this is the branch's first push, include `-u origin` and the branch name:
+   ```
+   git push -u origin [new_branch_name]
+   ```
+5. On GitHub, you will see a yellow banner offering to **Compare & pull request**. A pull request asks to merge your branch into `main`, and lets teammates review your changes first. Click it, add a description, and click **Create pull request**. When it is ready, click **Merge pull request**.
+6. Back in your terminal, switch to `main` and pull the merged changes:
+   ```
+   git switch main
+   ```
+   ```
+   git pull
+   ```
+7. Delete the branch on your computer now that its work is merged:
+   ```
+   git branch -d [new_branch_name]
+   ```
+
+## Your everyday workflow
+
+Once your project is set up, most days look like this:
+
+1. `cd` into your project folder.
+2. `git pull` to get the latest changes (_if there are any_).
+3. `git switch -c [branch_name]` to start new work (or `git switch [branch_name]` to go back to existing work).
+4. Edit your files.
+5. `git status` to see what changed.
+6. `git add [filename]` (or `git add .` for everything) to stage your changes.
+7. `git commit -m "[message]"` to save a snapshot.
+8. `git push` to send your commits to GitHub.
+
+## Getting help
+
+- Run `git status` whenever you are unsure what is going on. It often tells you what to do next.
+- Run `git help [command]` (for example, `git help commit`) to read the manual for any Git command. Press `q` to exit.
+- See the [Glossary & Fundamentals Notes](https://github.com/mk-uga/uga-online-git-demo/blob/main/GLOSSARY.md) for a list of common commands.
+- The [official Git cheat sheet](https://git-scm.com/cheat-sheet) is a handy one-page reference.
+- GitHub's [Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world) is another gentle walkthrough of repositories, branches, and pull requests.

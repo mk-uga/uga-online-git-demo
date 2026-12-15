@@ -400,7 +400,7 @@ A **branch** is a separate line of work. You can try out changes on a branch wit
    git switch -c [new_branch_name]
    ```
    For example, `git switch -c update-readme`. Use short names with dashes that describe the work.
-   
+
 3. Make a change, then stage and commit it as before:
    ```
    echo "This line was added on a branch." >> README.md
@@ -428,3 +428,23 @@ A **branch** is a separate line of work. You can try out changes on a branch wit
    git branch -d [new_branch_name]
    ```
 
+## Your everyday workflow
+
+Once your project is set up, most days look like this:
+
+1. `cd` into your project folder.
+2. `git pull` to get the latest changes (_if there are any_).
+3. `git switch -c [branch_name]` to start new work (or `git switch [branch_name]` to go back to existing work).
+4. Edit your files.
+5. `git status` to see what changed.
+6. `git add [filename]` (or `git add .` for everything) to stage your changes.
+7. `git commit -m "[message]"` to save a snapshot.
+8. `git push` to send your commits to GitHub.
+
+## Getting help
+
+- Run `git status` whenever you are unsure what is going on. It often tells you what to do next.
+- Run `git help [command]` (for example, `git help commit`) to read the manual for any Git command. Press `q` to exit.
+- See the [Glossary & Fundamentals Notes](https://github.com/mk-uga/uga-online-git-demo/blob/main/GLOSSARY.md) for a list of common commands.
+- The [official Git cheat sheet](https://git-scm.com/cheat-sheet) is a handy one-page reference.
+- GitHub's [Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world) is another gentle walkthrough of repositories, branches, and pull requests.

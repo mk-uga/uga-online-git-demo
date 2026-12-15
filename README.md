@@ -1,4 +1,4 @@
-# Command Line Fundamentals & Git Basics Demo
+# Command Line Fundamentals & Git Basics Tutorial
 
 This repository is a beginner-friendly introduction to working in a Unix-based command line environment and using Git for version control. It walks you through installing Git, creating a GitHub account, setting up a project on your computer, tracking changes with Git, and sending those changes to (and getting changes from) a repository on GitHub. Together, these steps give you a practical starting point for keeping a history of your project and working on it with other people.
 

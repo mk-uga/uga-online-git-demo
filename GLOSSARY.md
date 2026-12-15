@@ -1,9 +1,9 @@
-# Glossary, Fundamentals & Syntax
+# Command Line and Git Glossary
 
 ## Command Line Fundamentals
 
 **_*Note:** these are Unix-based commands for use in the terminal on a Mac or Linux machine._
-**_**Note:** placeholders are shown as variables in **[ ]** notation e.g. [email] = matthewk@uga.edu
+**_**Note:** placeholders are shown as variables in **[ ]** notation e.g. [email] = name@email.com
 
 #### Show the Manual for a given shell/system command
 ```
@@ -13,7 +13,7 @@ man [command_name]
 ```
 man ls
 ```
-- press spacebar to advance the manual
+- press the space bar to advance the manual
 - when done, press 'q' to quit
 
 #### List directory contents

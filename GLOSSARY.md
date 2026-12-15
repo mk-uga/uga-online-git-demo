@@ -476,6 +476,8 @@ git pull
 
 This downloads new commits from GitHub and merges them into the branch you are on. Run it before you start work each day so you begin with the latest version and avoid conflicts.
 
+---
+
 ## Additional resources
 - [README: step-by-step guide](README.md) for installing Git and creating your first repository
 - [Official Git cheat sheet](https://git-scm.com/cheat-sheet)

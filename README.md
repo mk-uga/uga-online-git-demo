@@ -12,6 +12,7 @@ For a quick refresher on command line and Git commands, see the [Glossary](GLOSS
 - [Setting up Git on your local system](#setting-up-git-on-your-local-system)
 - [Creating your GitHub account and initial setup](#creating-your-github-account-and-initial-setup)
 - [Git navigation and basics](#git-navigation-and-basics)
+    - [Create your first repo](#create-your-first-repo)
 - [Getting help](#getting-help)
 
 ## Before you start
@@ -192,7 +193,7 @@ Follow the same first two steps above, then under **Personal access tokens** cli
 
 >**\*\*Note:** _make sure you do this. GitHub will never show it to you again.\*\*_
 
-## Git Navigation & Basics
+## Git Navigation and Basics
 
 ### Local Git config
 

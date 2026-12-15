@@ -355,6 +355,34 @@ You should see both commits, newest first. Press `q` if the history fills the sc
 
 A good commit message finishes the sentence "This commit will...", for example "Add README" or "Fix typo in contact page". Commit often, whenever you finish a small piece of work.
 
-5. Push your code
-6. Pull changes
+#### Step 5: Push your code
+
+Send your commits to GitHub:
+
+```
+git push -u origin main
+```
+
+The `-u origin main` part links your local `main` branch to the `main` branch on GitHub. You only need it the first time you push a branch. After that, `git push` on its own is enough.
+
+The first time you push, Git asks you to sign in:
+
+- When asked for a **Username**, enter your GitHub username.
+- When asked for a **Password**, paste your **personal access token** (not your GitHub password). Nothing appears on screen while you paste. Press `Return` or `Enter`.
+- On Windows, a browser window may open instead. Sign in to GitHub there.
+
+Refresh your repository page on GitHub. You should see your README and your two commits.
+
+#### Step 6: Pull changes from GitHub
+
+When someone else (or you, on another computer or on the GitHub website) changes the repository, bring those changes down to your computer with:
+
+```
+git pull
+```
+
+To try it, edit `README.md` on GitHub: click the file, click the pencil icon, add a line, and click **Commit changes**. Then run `git pull` in your terminal and `cat README.md` to see the new line.
+
+**Make it a habit to run `git pull` before you start working** each day. That way you always start from the latest version and avoid conflicts.
+
 7. Set up your project branches

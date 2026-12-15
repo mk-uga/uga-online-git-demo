@@ -1,9 +1,64 @@
 # Command Line and Git Glossary
 
-## Command Line Fundamentals
+This page is a quick reference for the terms and commands used in this project. If you are setting things up for the first time, start with the step-by-step guide in the [README](README.md), then come back here when you need a reminder.
 
-**_*Note:** these are Unix-based commands for use in the terminal on a Mac or Linux machine._
-**_**Note:** placeholders are shown as variables in **[ ]** notation e.g. [email] = name@email.com
+## Contents
+- [How to read this page](#how-to-read-this-page)
+- [Key terms](#key-terms)
+- [Command line basics](#command-line-basics)
+  - [Getting help](#getting-help)
+  - [Finding your way around](#finding-your-way-around)
+  - [Working with files and folders](#working-with-files-and-folders)
+  - [Handy terminal tips](#handy-terminal-tips)
+- [Git setup](#git-setup)
+- [Starting a repository](#starting-a-repository)
+- [Everyday Git](#everyday-git)
+- [Undoing things](#undoing-things)
+- [Branches](#branches)
+- [Working with GitHub (remotes)](#working-with-github-remotes)
+- [Additional resources](#additional-resources)
+
+## How to read this page
+
+Commands are Unix commands. They work in the Mac Terminal and in the Ubuntu (WSL) window on Windows. If you are on Windows, type them into Ubuntu, not PowerShell or Command Prompt. See [Opening the terminal](README.md#opening-the-terminal) (_in the README_) if you are not sure how to get there.
+- Anything in square brackets, like `[file_name]`, is a placeholder. Replace the whole thing, brackets included, with your own information. For example, `cat [file_name]` becomes `cat notes.txt`.
+- Commands are case-sensitive. `ls` works, but `LS` does not.
+- Many commands print nothing when they work. No message usually means no problem.
+
+## Key terms
+| Term | What it means |
+| ---- | ------------- |
+| Terminal | An app where you type commands using a text-based interface instead of clicking through a graphical UI. Also called the command line or the shell. |
+| Command | An instruction you type into the terminal, such as `ls` or `git status`. Press `Return` (Mac) or `Enter` (Windows) to run it. |
+| Directory | Another word for a folder. |
+| Path | The address of a file or folder, such as `~/projects/my-first-repo/README.md`. Each `/` separates one folder from the next. |
+| Home directory | Your personal folder on the computer. The terminal uses `~` as a shortcut for it. |
+| Root directory | The top-level folder that holds everything else on the computer. It is written as a single `/`. |
+| Current (working) directory | The folder the terminal is "in" right now. Commands act on this folder unless you give a different path. `.` is a shortcut for it, and `..` means the folder one level up. |
+| Hidden file | A file whose name starts with a dot, such as `.gitignore`. It does not show up with a plain `ls`. |
+| Git | A program on your computer that records the history of changes to your files. |
+| GitHub | A website that stores copies of Git projects online so you can back them up and share them with others. |
+| Repository (repo) | A project folder that Git is tracking. Git keeps its records in a hidden `.git` folder inside it. |
+| Working directory | The files in your project folder as they are right now, including changes you have not saved to Git yet. |
+| Staging area (index) | A holding area for changes you plan to include in your next commit. You add changes to it with `git add`. Think of it as packing a box before you ship it. |
+| Commit | A saved snapshot of your staged changes, with a short message describing what changed. Commits make up your project's history. |
+| Tracked file | A file Git is watching for changes because it has been added and committed at least once. New files are untracked until you `git add` them. |
+| Branch | A separate line of work. You can make changes on a branch without affecting `main`, then merge them in when they are ready. |
+| `main` | The name of the default branch in a new repository. Most teams treat it as the finished, working version of the project. Office considered the production version of a project, website, or app. |
+| Merge | Combining the changes from one branch into another. |
+| Merge conflict | What happens when two branches change the same lines in different ways. Git stops and asks you to choose which version to keep. |
+| Remote | A copy of your repository stored somewhere else, usually on GitHub. Your local repository can send changes to it and get changes from it. |
+| `origin` | The usual nickname for the remote (_version on GitHub_) your repository was cloned from or first connected to. |
+| Clone | To download a full copy of a repository from GitHub to your computer. |
+| Push | To send your commits from your computer up to the remote (GitHub). |
+| Pull | To bring new commits from the remote down to your computer and merge them into your current branch. |
+| Pull request (PR) | A request on GitHub to merge one branch into another. Teammates can review and comment on the changes before they are merged. |
+| Personal access token | A long, password-like code that lets Git sign in to GitHub on your behalf. See [Set up access so you can push and pull code](README.md#step-2-set-up-access-so-you-can-push-and-pull-code). (_in the README_) |
+
+
+## Command line basics
+
+### Getting help
 
 #### Show the Manual for a given shell/system command
 ```

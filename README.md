@@ -288,7 +288,7 @@ You are now inside a Git repository. Run `git status` at any time to see what Gi
 
 > **Starting from a folder you already have?** If you have an existing project folder that is not on GitHub yet, you can turn it into a repository instead of cloning. Move into that folder with `cd`, run `git init`, and then connect it to your empty GitHub repository with `git remote add origin [https://github.com/your_username/my-first-repo.git]`. After that, the remaining steps are the same.
 ___
-Note to Matt** test this again (may need to run --set-upstream origin)
+> Note to Matt** test this again (may need to run --set-upstream origin)
 ___
 
 #### Step 3: Create a README.md
@@ -373,6 +373,8 @@ The first time you push, Git asks you to sign in:
 
 Refresh your repository page on GitHub. You should see your README and your two commits.
 
+> _**Note:** This is the personal access token you created in the_ [Create a fine-grained personal access token](#create-a-fine-grained-personal-access-token) _section._
+
 #### Step 6: Pull changes from GitHub
 
 When someone else (or you, on another computer or on the GitHub website) changes the repository, bring those changes down to your computer with:
@@ -381,8 +383,48 @@ When someone else (or you, on another computer or on the GitHub website) changes
 git pull
 ```
 
-To try it, edit `README.md` on GitHub: click the file, click the pencil icon, add a line, and click **Commit changes**. Then run `git pull` in your terminal and `cat README.md` to see the new line.
+To try it, edit `README.md` on the GitHub website: navigate the repository page, click the README file, click the pencil icon at the top right, add a line, and click **Commit changes**. Then run `git pull` in your terminal and `cat README.md` to see the new line.
 
 **Make it a habit to run `git pull` before you start working** each day. That way you always start from the latest version and avoid conflicts.
 
-7. Set up your project branches
+#### Step 7: Set up your project branches
+
+A **branch** is a separate line of work. You can try out changes on a branch without affecting the main version of the project, then combine (merge) them when they are ready. Many teams keep `main` as the finished, working version and do all new work on other branches.
+
+1. See your branches. The one with a `*` listed next to it is the branch you are on:
+   ```
+   git branch
+   ```
+2. Create a new branch and switch to it:
+   ```
+   git switch -c [new_branch_name]
+   ```
+   For example, `git switch -c update-readme`. Use short names with dashes that describe the work.
+   
+3. Make a change, then stage and commit it as before:
+   ```
+   echo "This line was added on a branch." >> README.md
+   ```
+   ```
+   git add README.md
+   ```
+   ```
+   git commit -m "Add a line from a branch"
+   ```
+4. Push the new branch to GitHub. Because this is the branch's first push, include `-u origin` and the branch name:
+   ```
+   git push -u origin [new_branch_name]
+   ```
+5. On GitHub, you will see a yellow banner offering to **Compare & pull request**. A pull request asks to merge your branch into `main`, and lets teammates review your changes first. Click it, add a description, and click **Create pull request**. When it is ready, click **Merge pull request**.
+6. Back in your terminal, switch to `main` and pull the merged changes:
+   ```
+   git switch main
+   ```
+   ```
+   git pull
+   ```
+7. Delete the branch on your computer now that its work is merged:
+   ```
+   git branch -d [new_branch_name]
+   ```
+

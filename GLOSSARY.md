@@ -44,7 +44,7 @@ Commands are Unix commands. They work in the Mac Terminal and in the Ubuntu (WSL
 | Commit | A saved snapshot of your staged changes, with a short message describing what changed. Commits make up your project's history. |
 | Tracked file | A file Git is watching for changes because it has been added and committed at least once. New files are untracked until you `git add` them. |
 | Branch | A separate line of work. You can make changes on a branch without affecting `main`, then merge them in when they are ready. |
-| `main` | The name of the default branch in a new repository. Most teams treat it as the finished, working version of the project. Office considered the production version of a project, website, or app. |
+| `main` | The name of the default branch in a new repository. Most teams treat it as the finished, working version of the project. Often considered the production version of a project, website, or app. |
 | Merge | Combining the changes from one branch into another. |
 | Merge conflict | What happens when two branches change the same lines in different ways. Git stops and asks you to choose which version to keep. |
 | Remote | A copy of your repository stored somewhere else, usually on GitHub. Your local repository can send changes to it and get changes from it. |
@@ -220,7 +220,7 @@ mv [file_name] [destination]
 
 For example, `mv notes.txt ~/projects` moves the file into your projects folder. If the destination is a new name instead of a folder, `mv` renames the file: `mv notes.txt old-notes.txt`.
 
-> Tip: `./` means "in the current folder", so `./notes.txt` and `notes.txt` point to the same file. The `./` states the absolute pathname, but you will see both styles.
+> Tip: `./` means "in the current folder", so `./notes.txt` and `notes.txt` point to the same file. You will see both styles.
 
 #### Delete a file
 

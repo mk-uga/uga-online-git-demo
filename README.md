@@ -313,9 +313,48 @@ cat README.md
 
 You can also open and edit the file in any text editor, such as Visual Studio Code or TextEdit. On a Mac, run `open README.md`. In WSL, run `explorer.exe .` to open the folder in File Explorer.
 
+#### Step 4: Make your first commits
 
-3. Create a README.md
-4. Make your first commits
+Saving changes in Git takes two steps. First you **stage** the changes you want to save with `git add`. This tracks them in the index (staging area). Then you **commit** them with a message.
+
+1. See what has changed. `README.md` should appear in red under `Untracked files`:
+   ```
+   git status
+   ```
+2. Stage the file:
+   ```
+   git add README.md
+   ```
+3. Run `git status` again. `README.md` is now green under `Changes to be committed`.
+4. Commit it with a short message that describes the change:
+   ```
+   git commit -m "Add README"
+   ```
+
+Now make a second commit so you can see the cycle again. Add another line to the file:
+
+```
+echo "I am learning how to commit changes." >> README.md
+```
+
+```
+git add README.md
+```
+
+```
+git commit -m "Add a line to the README"
+```
+
+To see your history (commit logs), run:
+
+```
+git log --oneline
+```
+
+You should see both commits, newest first. Press `q` if the history fills the screen.
+
+A good commit message finishes the sentence "This commit will...", for example "Add README" or "Fix typo in contact page". Commit often, whenever you finish a small piece of work.
+
 5. Push your code
 6. Pull changes
 7. Set up your project branches

@@ -4,7 +4,7 @@ This repository is a beginner-friendly introduction to working in a Unix-based c
 
 You do not need any experience with the command line to follow this guide. Every command is shown in full, and you can copy and paste it.
 
-For a quick refresher on command line and Git commands, see the [Glossary](https://github.com/mk-uga/uga-online-git-demo/blob/main/GLOSSARY.md).
+For a quick refresher on command line and Git commands, see the [Glossary](GLOSSARY.md).
 
 ## Contents
 
@@ -230,7 +230,7 @@ git config --list
 
 Look for `user.name`, `user.email`, and `init.defaultBranch` in the list. If the list is long and you see a `:` at the bottom, press `q` to get back to the prompt.
 
-Global settings compared with per-repository settings
+#### Global settings compared with per-repository settings
 
 The `--global` flag saves a setting for every repository on your computer. Most of the time this is what you want.
 

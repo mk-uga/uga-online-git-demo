@@ -60,120 +60,189 @@ Commands are Unix commands. They work in the Mac Terminal and in the Ubuntu (WSL
 
 ### Getting help
 
-#### Show the Manual for a given shell/system command
+#### Show the manual for a command
+
 ```
 man [command_name]
 ```
-- e.g. to show the manual for the list command
-```
-man ls
-```
-- press the space bar to advance the manual
-- when done, press 'q' to quit
 
-#### List directory contents
+For example, `man ls` shows the manual for the `ls` command. Press the space bar to scroll down a page, and press `q` to quit.
+
+#### Clear the terminal screen
+
 ```
-ls
+clear
 ```
 
-#### List all directory contents (including hidden files)
-```
-ls -a
-```
+This only tidies up the screen. It does not delete anything. On a Mac you can also press `Command` + `K`.
 
-#### List directory contents in long format
-```
-ls -l
-```
+### Finding your way around
 
-#### list directory contents and sort by most recently modified
-```
-ls -t
-```
+#### Show which folder you are in (print working directory)
 
-#### Print the path of the directory you're currently working in (print working directory)
 ```
 pwd
 ```
 
-#### Navigate to your home directory
+#### List the contents of the current folder
+
+```
+ls
+```
+
+#### List all contents, including hidden files
+
+```
+ls -a
+```
+
+#### List contents in long format
+
+```
+ls -l
+```
+
+Long format shows extra details on each line, such as permissions, owner, size, and the date the item was last changed.
+
+#### List contents sorted by most recently changed
+
+```
+ls -t
+```
+
+The newest items appear first.
+
+#### Combine options
+
+You can combine options after a single dash. For example, this lists everything, including hidden files, in long format:
+
+```
+ls -la
+```
+
+#### Move into a folder
+
+```
+cd [folder_name]
+```
+
+For example, `cd projects`. You can also give a full path, such as `cd ~/projects/my-first-repo`.
+
+#### Go to your home folder
+
 ```
 cd ~
 ```
-	-- or --
-```
-cd
-```
 
-#### Navigate to the root directory
+Typing `cd` on its own does the same thing.
+
+#### Go to the root folder
+
 ```
 cd /
 ```
 
-#### Navigate backwards (up one level)
+#### Go up one level
+
 ```
 cd ..
 ```
 
-#### Navigate to the previous directory
+For example, if you are in `~/projects/my-first-repo`, this takes you to `~/projects`.
+
+#### Go back to the previous folder (_whatever directory you were in before the current one_)
+
 ```
 cd -
 ```
 
-#### Display, or print text in the terminal
+### Working with files and folders
+
+#### Create a new folder
+
 ```
-echo Hello World!
+mkdir [folder_name]
 ```
 
-#### View the contents of a text file to the terminal
+#### Create a new, empty file
+
 ```
-cat [filename.filetype]
+touch [file_name]
 ```
 
-#### Redirect output of a command to a file (e.g. echo [string] to a text file)
-- This will create a new file if it does not already exist, or will append the output to the file without overwriting it, if it does already exist
-- `>>` = redirect, and will append to an existing file w/out overwriting it
+If the file already exists, `touch` leaves its contents alone and only updates its "last changed" date.
+
+#### Show the contents of a text file
+
 ```
-echo "This is the first line of text in this text file." >> message.txt
+cat [file_name]
 ```
 
-#### Redirect output of a command to file (e.g. echo [string] to a text file), and overwrite the contents of that file
-- `>` = redirect, and will overwrite an existing file
+#### Print text in the terminal
+
 ```
-echo "This is now the only line of text in this file." > message.txt
+echo "Hello World!"
 ```
 
-#### Create new directory
+On its own, `echo` just repeats your text back to you. It becomes more useful with the redirect symbols below, which send its output into a file.
+
+#### Write text to a file, replacing what was there (`>`)
+
 ```
-mkdir [directory_name]
+echo "This is now the only line in this file." > message.txt
 ```
 
-#### Create new (empty) file
+A single `>` sends a command's output into a file. If the file does not exist, it is created. If it does exist, everything already in it is replaced.
+
+> Warning: `>` erases the file's existing contents without asking. Use `>>` if you want to keep what is already there.
+
+#### Append (add) text to the end of a file (`>>`)
+
 ```
-touch [filename.filetype]
+echo "This line is added to the end." >> message.txt
 ```
 
-#### Copy a file to a new location
-- Note: you can denote the current directory as the start of a pathname using `./` notation e.g. `cp ./filename.filetype new_directory`
+A double `>>` appends the output to the end of a file and keeps everything already in it. If the file does not exist yet, it is created.
+
+#### Copy a file
+
 ```
-cp [current_location]/[filename.filetype] [new_location]
+cp [file_name] [destination]
 ```
 
-#### Move a file to a new location
+For example, `cp notes.txt ~/projects` puts a copy of `notes.txt` in your projects folder. To copy a folder and everything in it, add `-r`: `cp -r [folder_name] [destination]`.
+
+#### Move or rename a file
+
 ```
-mv [current_location]/[filename.filetype] [new_location]
+mv [file_name] [destination]
 ```
 
-#### Delete a file from a directory
+For example, `mv notes.txt ~/projects` moves the file into your projects folder. If the destination is a new name instead of a folder, `mv` renames the file: `mv notes.txt old-notes.txt`.
+
+> Tip: `./` means "in the current folder", so `./notes.txt` and `notes.txt` point to the same file. The `./` states the absolute pathname, but you will see both styles.
+
+#### Delete a file
+
 ```
-rm [filename.fileype]
+rm [file_name]
 ```
 
-#### Delete a directory
+#### Delete a folder and everything in it
+
 ```
-rm -r [directory_name]
+rm -r [folder_name]
 ```
 
+> Warning: `rm` and `rm -r` delete permanently. Files do not go to the Trash or Recycle Bin, and there is no undo. Run `pwd` and `ls` first to make sure you are in the right place and deleting the right thing. If you're in doubt, it is safer not to run the `rm` command.
+
+### Handy terminal tips
+
+- Press `Tab` to finish typing a file or folder name for you. If nothing happens, press `Tab` twice to see the options.
+- Press the up arrow to bring back the last command you ran. Keep pressing it to go further back.
+- Press `Control` + `C` to stop a command that is running or stuck.
+- If you see a `:` at the bottom of the screen (for example, in `man`, `git log`, or `git diff`), press `q` to get back to the prompt.
+- If a file or folder name does have spaces, put it in quotation marks: `cd "My Documents"`.
 
 ## Git Setup
 

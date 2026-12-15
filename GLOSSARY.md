@@ -318,75 +318,166 @@ This works on whatever folder you are in, so use `pwd` to check your location fi
 
 ## Everyday Git
 
+Saving work in Git takes two steps. First you stage the changes (_to the index_) you want to save with `git add`, then you save them as a commit with `git commit`.
 
+#### See what has changed
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-#### Un-stage one file
 ```
-git reset [filename.filetype]
+git status
 ```
 
-#### Un-stage all files
+This shows which branch you are on, which files have changed, which changes are staged (ready to commit), and which files Git is not tracking yet. Run it whenever you are unsure what is going on; it often tells you what to do next.
+
+#### See the exact lines that changed
+
+```
+git diff
+```
+
+This shows changes you have made but not staged yet. Removed lines are shown in red with a `-`, and added lines in green with a `+`. To see changes you have already staged, run `git diff --staged`.
+
+#### Stage one file
+
+```
+git add [file_name]
+```
+
+#### Stage several files
+
+```
+git add [file_1] [file_2] [file_3]
+```
+
+#### Stage everything in the current folder
+
+```
+git add .
+```
+
+The `.` means "the current folder", including everything inside it. Run `git status` first so you know what you are about to stage.
+
+#### Commit your staged changes
+
+```
+git commit -m "[Your message]"
+```
+
+For example, `git commit -m "Add contact page"`. A good message finishes the sentence "This commit will...".
+
+#### Stage and commit changes to tracked files in one step
+
+```
+git commit -am "[Your message]"
+```
+
+This stages and commits changes to files Git is already tracking. It skips new files, so use `git add` for those first.
+
+#### View your commit history
+
+```
+git log --oneline
+```
+
+This lists your commits, newest first, one per line. Leave off `--oneline` for more detail. Press `q` to exit.
+
+## Undoing Things
+
+#### Unstage one file
+
+```
+git restore --staged [file_name]
+```
+
+This takes a file out of the staging area. Your changes stay in the file; they just will not be part of the next commit. The older command `git reset [file_name]` does the same thing.
+
+#### Unstage everything
+
 ```
 git reset
 ```
 
-#### Make a commit for any changes currently being tracked in the Index (staging area)
-```
-git commit -m "This is my commit message tracking my most recent changes."
-```
+This empties the staging area and keeps all of your changes in your files.
 
-#### Commit all un-staged changes
-```
-git commit -am "This a commit for all of the changes I have made!"
-```
+> Warning: Plain `git reset` is safe, but `git reset --hard` is not. Adding `--hard` throws away all uncommitted changes in your files, and they cannot be recovered. Do not use `--hard` unless you are sure, and ask a teammate if you are unsure.
 
-#### List Branches
+## Branches
+
+#### List your branches
+
 ```
 git branch
 ```
 
-#### Create a new branch based on your current branch
+The branch marked with `*` is the one you are on.
+
+#### Create a new branch and switch to it
+
 ```
 git switch -c [new_branch_name]
 ```
-	-- or --
-```
-git checkout -b [new_branch_name]
-```
 
-#### Move to another branch
-``` 
+The new branch starts from the branch you are on now. Use short names with dashes that describe the work, such as `update-readme` or `feature-nav-bar`. You may also see the older command `git checkout -b [new_branch_name]`, which does the same thing.
+
+#### Switch to an existing branch
+
+```
 git switch [branch_name]
 ```
 
-#### Delete a branch (switch to an alternate branch before deleting the intended branch)
+> **_\* Note:_** Commit your changes before switching. Git will warn you if switching would overwrite something.
+
+#### Delete a branch
+
 ```
 git branch -d [branch_name]
 ```
 
-#### Update your local branch with any changes from the remote branch ('pull' down any changes)
-```
-git pull
-```
-**_*Note:** `git pull` will merge any upstream changes in the remote repository with your local branch_
+You cannot delete the branch you are on, so switch to another branch (usually `main`) first. Git will refuse to delete a branch whose work has not been merged, which protects you from losing commits.
 
-#### Upload commits from your local repository to the remote repository ('push' up any commits)
+## Working with GitHub (remotes)
+
+#### See which remote your repository is connected to
+
+```
+git remote -v
+```
+
+#### Connect a local repository to GitHub
+
+```
+git remote add origin [url]
+```
+
+Use this after `git init` to link your repository to an empty repository on GitHub. 
+
+> **_\* Note:_** You do not need to do this if you used `git clone`, because cloning sets up `origin` for you.
+
+#### Push a branch for the first time
+
+```
+git push -u origin [branch_name]
+```
+
+The `-u` links your local branch to a branch of the same name on GitHub. You only need it the first time you push a branch.
+
+#### Push your commits
+
 ```
 git push
 ```
---- 
-### Additional Resources
-[Git Cheat Sheet](https://git-scm.com/cheat-sheet)
+
+This sends your new commits on the current branch up to GitHub.
+
+#### Pull the latest changes
+
+```
+git pull
+```
+
+This downloads new commits from GitHub and merges them into the branch you are on. Run it before you start work each day so you begin with the latest version and avoid conflicts.
+
+## Additional resources
+- [README: step-by-step guide](README.md) for installing Git and creating your first repository
+- [Official Git cheat sheet](https://git-scm.com/cheat-sheet)
+- [GitHub's Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world)
+- For any Git command, run `git help [command]` (for example, `git help commit`) and press `q` to exit

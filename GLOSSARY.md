@@ -246,66 +246,92 @@ rm -r [folder_name]
 
 ## Git Setup
 
-#### Check git username
+To install Git, follow [Setting up Git on your local system](README.md#setting-up-git-on-your-local-system) in the README. It has steps for Mac and for Windows (WSL).
+
+#### Check that Git is installed
+
+```
+git --version
+```
+
+#### Set your name
+
+```
+git config --global user.name "[Your Name]"
+```
+
+Git attaches this name to every commit you make. Keep the quotation marks.
+
+#### Set your email
+
+```
+git config --global user.email "[you@example.com]"
+```
+
+Use the same email address as your GitHub account so GitHub can link your commits to your profile.
+
+#### Set your default branch name to `main`
+
+```
+git config --global init.defaultBranch main
+```
+
+#### Check your name, email, or all settings
+
 ```
 git config user.name
 ```
 
-#### Check git email
 ```
 git config user.email
 ```
 
-_***Note:** The following config commands are set with the `--global` tag and will set your git username and git email system-wide_
-#### Set git username
 ```
-git config --global user.name "username"
+git config --list
 ```
 
-#### Set git email
-```
-git config --global user.email "email"
-```
+#### What `--global` means
 
-_***Note:** You will need to set up either a password or SSH keys to serve as an access token in order to push code or access private repositories_
+The `--global` flag saves a setting for every repository on your computer. If you leave it off and run the command inside a project folder, the setting applies only to that one repository and overrides the global one there. See [Global settings compared with per-repository settings](README.md#global-settings-compared-with-per-repository-settings) (_in the README_) for an example.
 
+> Note: To push code or work with private repositories on GitHub, you also need a personal access token (or an SSH key). See [Set up access so you can push and pull code](README.md#step-2-set-up-access-so-you-can-push-and-pull-code) (_in the README_).
 
-### Git Basics
-#### Start a new repo (this works in the directory you are currently in, so make sure you navigate to the intended location first)
-```
-git init
-```
+## Starting a Repository
 
-#### Clone an existing repo to a local directory
+There are two ways to get a repository on your computer. Most of the time you will clone one that already exists on GitHub.
+
+#### Copy (clone) a repository from GitHub
+
 ```
 git clone [url]
 ```
 
-#### Display the current state of your Git working directory and staging area (index). This will also show you which changes have been staged and which files are being tracked.
-```
-git status
-```
+This creates a new folder named after the repository inside the folder you are in. Run `cd [repository_name]` afterward to move into it.
 
-#### Display any unstaged changes in your working directory when compared with the staging area (index)
+#### Turn the current folder into a new repository
 
 ```
-git diff
+git init
 ```
 
-#### Add a file to your Index (staging area) by filename
-```
-git add [filename.filetype]
-```
+This works on whatever folder you are in, so use `pwd` to check your location first. To connect the new repository to GitHub afterward, see [Connect a local repository to GitHub](#connect-a-local-repository-to-github).
 
-#### Add multiple files to your Index by filename
-```
-git add filename1 filename2 filename3
-```
+## Everyday Git
 
-#### Add all files in the current directory to the Index
-```
-git add .
-```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### Un-stage one file
 ```

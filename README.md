@@ -288,9 +288,6 @@ cd my-first-repo
 You are now inside a Git repository. Run `git status` at any time to see what Git sees. Right now it should say `No commits yet` and `nothing to commit`.
 
 > **Starting from a folder you already have?** If you have an existing project folder that is not on GitHub yet, you can turn it into a repository instead of cloning. Move into that folder with `cd`, run `git init`, and then connect it to your empty GitHub repository with `git remote add origin [https://github.com/your_username/my-first-repo.git]`. After that, the remaining steps are the same.
-___
-> Note to Matt** test this again (may need to run --set-upstream origin)
-___
 
 #### Step 3: Create a README.md
 
@@ -365,6 +362,8 @@ git push -u origin main
 ```
 
 The `-u origin main` part links your local `main` branch to the `main` branch on GitHub. You only need it the first time you push a branch. After that, `git push` on its own is enough.
+
+>**_\* Note:_** the first time you run `git push` you do need to include the `-u origin main` or you will see an error message stating that `the current branch has no upstream branch.` Running `git push -u origin main` will address this.
 
 The first time you push, Git asks you to sign in:
 
